@@ -132,7 +132,7 @@
         .btn-print { background-color: #34495e; color: white; margin-top: 10px; font-size: 0.9rem; padding: 8px; }
         .btn-print:hover { background-color: #2c3e50; }
 
-        /* Área de Histórico (Banco de Dados) */
+        /* Área de Histórico */
         .historico-section {
             padding: 0 25px 25px 25px;
         }
@@ -171,7 +171,7 @@
 <div class="container">
     <div class="header-posto">
         <h1>POSTO AVANÇO</h1>
-        <p>SISTEMA DE EMISSÃO DE CUPOM</p>
+        <p>SISTEMA DE EMISSÃO DE CUPOM - RIO DE JANEIRO</p>
     </div>
 
     <div class="pdv-grid">
@@ -180,9 +180,9 @@
             <h3>Operação de Caixa</h3>
            
             <div class="painel-precos">
-                <div class="preco-card"><div>GASOLINA</div><strong id="p-gas">R$ 5,89</strong></div>
-                <div class="preco-card"><div>ÁLCOOL</div><strong id="p-alc">R$ 3,99</strong></div>
-                <div class="preco-card"><div>DIESEL</div><strong id="p-die">R$ 6,15</strong></div>
+                <div class="preco-card"><div>GASOLINA</div><strong id="p-gas">R$ 6,21</strong></div>
+                <div class="preco-card"><div>ÁLCOOL</div><strong id="p-alc">R$ 4,64</strong></div>
+                <div class="preco-card"><div>DIESEL</div><strong id="p-die">R$ 6,12</strong></div>
             </div>
 
             <div class="form-group">
@@ -219,7 +219,7 @@
                 <div class="cupom-header">
                     <strong>POSTO AVANÇO LTDA</strong><br>
                     CNPJ: 12.345.678/0001-99<br>
-                    AV. PRINCIPAL, 1000 - CENTRO
+                    AV. PRINCIPAL, 1000 - RIO DE JANEIRO / RJ
                 </div>
                 <div class="cupom-linhas" id="cupom-conteudo">
                     Aguardando dados da venda...
@@ -258,10 +258,9 @@
 </div>
 
 <script>
-    // Configurações de Preço
-    const precos = { gasolina: 5.89, alcool: 3.99, diesel: 6.15 };
+    // Configurações de Preço Atualizadas para o Rio de Janeiro
+    const precos = { gasolina: 6.21, alcool: 4.64, diesel: 6.12 };
    
-    // Array para armazenar as vendas em memória (e sincronizar com o LocalStorage do navegador)
     let historicoVendas = JSON.parse(localStorage.getItem('vendas_posto')) || [];
 
     function formatarDinheiro(valor) {
@@ -313,11 +312,9 @@
             pagamento: formaPagamento
         };
 
-        // Adiciona ao histórico e salva no "banco" do navegador
         historicoVendas.unshift(novaVenda);
         localStorage.setItem('vendas_posto', JSON.stringify(historicoVendas));
 
-        // Reseta campos
         document.getElementById('quantidade').value = 0;
         atualizarCalculos();
         carregarHistorico();
@@ -353,7 +350,6 @@
         const venda = historicoVendas.find(v => v.id === id);
         if (!venda) return;
 
-        // Atualiza a prévia do cupom com os dados da venda antiga selecionada
         document.getElementById('cupom-total-valor').innerText = formatarDinheiro(venda.total);
         document.getElementById('cupom-conteudo').innerHTML = `
             REEMISSÃO - VIA DO CLIENTE<br>
@@ -365,11 +361,9 @@
             FORMA PAGTO: ${venda.pagamento}
         `;
        
-        // Rola a página suavemente para cima para o usuário ver o cupom pronto
         window.scrollTo({ top: 200, behavior: 'smooth' });
     }
 
-    // Inicializar carregando dados salvos anteriormente
     carregarHistorico();
 </script>
 
