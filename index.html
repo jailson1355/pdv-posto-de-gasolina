@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDV Profissional - Posto de Combustível</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        /* Banner Superior */
+        .header-posto {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)),
+                        url('https://images.unsplash.com/photo-1527018601619-a508a2be00cd?auto=format&fit=crop&w=1000&q=80') center/cover;
+            height: 160px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .header-posto h1 { font-size: 2.2rem; }
+        .header-posto p { font-size: 1rem; letter-spacing: 2px; opacity: 0.9; }
+
+        /* Grade Principal */
+        .pdv-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 25px;
+            padding: 25px;
+        }
+
+        @media (max-width: 850px) {
+            .pdv-grid { grid-template-columns: 1fr; }
+        }
+
+        h3 {
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #3498db;
+            color: #2c3e50;
+            font-size: 1.2rem;
+        }
+
+        /* Formulários e Painéis */
+        .painel-precos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            background-color: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #e9ecef;
+        }
+
+        .preco-card {
+            text-align: center;
+            padding: 5px;
+        }
+
+        .preco-card div { font-size: 0.85rem; color: #666; font-weight: bold; }
+        .preco-card strong { font-size: 1.1rem; color: #2c3e50; }
+
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 6px; font-weight: 600; color: #4e5d6c; font-size: 0.9rem; }
+        select, input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #ced4da;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+        select:focus, input:focus { border-color: #3498db; outline: none; }
+
+        /* Cupom Fiscal Visual */
+        .cupom-container {
+            background-color: #fffbdf;
+            border: 2px dashed #b5b59a;
+            border-radius: 6px;
+            padding: 20px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.03);
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+        }
+
+        .cupom-header { text-align: center; border-bottom: 1px dashed #333; padding-bottom: 10px; margin-bottom: 10px; }
+        .cupom-linhas { min-height: 100px; line-height: 1.5; }
+        .cupom-total {
+            border-top: 1px dashed #333;
+            margin-top: 10px;
+            padding-top: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-success { background-color: #2ecc71; color: white; margin-top: 15px; }
+        .btn-success:hover { background-color: #27ae60; }
+        .btn-print { background-color: #34495e; color: white; margin-top: 10px; font-size: 0.9rem; padding: 8px; }
+        .btn-print:hover { background-color: #2c3e50; }
+
+        /* Área de Histórico (Banco de Dados) */
+        .historico-section {
+            padding: 0 25px 25px 25px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th, td { padding: 12px; border-bottom: 1px solid #e9ecef; }
+        th { background-color: #f8f9fa; color: #495057; }
+        tr:hover { background-color: #f1f3f5; }
+
+        .btn-acao {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        .btn-acao:hover { background-color: #2980b9; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-posto">
+        <h1>POSTO AVANÇO</h1>
+        <p>SISTEMA DE EMISSÃO DE CUPOM</p>
+    </div>
+
+    <div class="pdv-grid">
+        <!-- Esquerda: Entrada de Dados -->
+        <div>
+            <h3>Operação de Caixa</h3>
+           
+            <div class="painel-precos">
+                <div class="preco-card"><div>GASOLINA</div><strong id="p-gas">R$ 5,89</strong></div>
+                <div class="preco-card"><div>ÁLCOOL</div><strong id="p-alc">R$ 3,99</strong></div>
+                <div class="preco-card"><div>DIESEL</div><strong id="p-die">R$ 6,15</strong></div>
+            </div>
+
+            <div class="form-group">
+                <label for="combustivel">Combustível:</label>
+                <select id="combustivel" onchange="atualizarCalculos()">
+                    <option value="gasolina">Gasolina</option>
+                    <option value="alcool">Álcool</option>
+                    <option value="diesel">Diesel</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="quantidade">Quantidade de Litros:</label>
+                <input type="number" id="quantidade" value="0" min="0" step="0.01" oninput="atualizarCalculos()">
+            </div>
+
+            <div class="form-group">
+                <label for="pagamento">Forma de Pagamento:</label>
+                <select id="pagamento" onchange="atualizarCalculos()">
+                    <option value="Dinheiro">Dinheiro</option>
+                    <option value="Cartão de Crédito">Cartão de Crédito</option>
+                    <option value="Cartão de Débito">Cartão de Débito</option>
+                    <option value="PIX">PIX</option>
+                </select>
+            </div>
+
+            <button class="btn btn-success" onclick="salvarVenda()">Fechar e Salvar Venda</button>
+        </div>
+
+        <!-- Direita: Prévia do Cupom -->
+        <div>
+            <h3>Prévia do Cupom Fiscal</h3>
+            <div class="cupom-container" id="cupom-fiscal">
+                <div class="cupom-header">
+                    <strong>POSTO AVANÇO LTDA</strong><br>
+                    CNPJ: 12.345.678/0001-99<br>
+                    AV. PRINCIPAL, 1000 - CENTRO
+                </div>
+                <div class="cupom-linhas" id="cupom-conteudo">
+                    Aguardando dados da venda...
+                </div>
+                <div class="cupom-total">
+                    <span>TOTAL:</span>
+                    <span id="cupom-total-valor">R$ 0,00</span>
+                </div>
+            </div>
+            <button class="btn btn-print" onclick="window.print()">Imprimir Tela / Salvar PDF</button>
+        </div>
+    </div>
+
+    <!-- Parte Inferior: Arquivo / Histórico de Cupons -->
+    <div class="historico-section">
+        <h3>Histórico de Cupons Emitidos (Armazenado)</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data/Hora</th>
+                        <th>Combustível</th>
+                        <th>Qtd (Litros)</th>
+                        <th>Preço/L</th>
+                        <th>Total</th>
+                        <th>Pagamento</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="lista-vendas">
+                    <!-- Preenchido via JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Configurações de Preço
+    const precos = { gasolina: 5.89, alcool: 3.99, diesel: 6.15 };
+   
+    // Array para armazenar as vendas em memória (e sincronizar com o LocalStorage do navegador)
+    let historicoVendas = JSON.parse(localStorage.getItem('vendas_posto')) || [];
+
+    function formatarDinheiro(valor) {
+        return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function atualizarCalculos() {
+        const combustivel = document.getElementById('combustivel').value;
+        const quantidade = parseFloat(document.getElementById('quantidade').value) || 0;
+        const formaPagamento = document.getElementById('pagamento').value;
+       
+        const precoL = precos[combustivel];
+        const total = quantidade * precoL;
+        const nomeCombustivel = combustivel.toUpperCase();
+
+        document.getElementById('cupom-total-valor').innerText = formatarDinheiro(total);
+
+        if (quantidade > 0) {
+            document.getElementById('cupom-conteudo').innerHTML = `
+                DATA: ${new Date().toLocaleDateString('pt-BR')}  HORA: ${new Date().toLocaleTimeString('pt-BR')}<br>
+                ----------------------------------------<br>
+                ITEM  DESCRIÇÃO   QTD   VL.UN(R$)   TOTAL(R$)<br>
+                001  ${nomeCombustivel.padEnd(10, ' ')} ${quantidade.toFixed(2).padStart(5, ' ')}L x ${precoL.toFixed(2)} =  ${total.toFixed(2)}<br>
+                ----------------------------------------<br>
+                FORMA PAGTO: ${formaPagamento}
+            `;
+        } else {
+            document.getElementById('cupom-conteudo').innerText = "Aguardando dados da venda...";
+        }
+    }
+
+    function salvarVenda() {
+        const combustivel = document.getElementById('combustivel').value;
+        const quantidade = parseFloat(document.getElementById('quantidade').value) || 0;
+        const formaPagamento = document.getElementById('pagamento').value;
+
+        if (quantidade <= 0) {
+            alert("Insira uma quantidade de litros válida antes de fechar a venda!");
+            return;
+        }
+
+        const novaVenda = {
+            id: Date.now(),
+            data: new Date().toLocaleString('pt-BR'),
+            combustivel: combustivel.toUpperCase(),
+            quantidade: quantidade,
+            precoL: precos[combustivel],
+            total: quantidade * precos[combustivel],
+            pagamento: formaPagamento
+        };
+
+        // Adiciona ao histórico e salva no "banco" do navegador
+        historicoVendas.unshift(novaVenda);
+        localStorage.setItem('vendas_posto', JSON.stringify(historicoVendas));
+
+        // Reseta campos
+        document.getElementById('quantidade').value = 0;
+        atualizarCalculos();
+        carregarHistorico();
+       
+        alert("Venda arquivada com sucesso! Cupom disponível no histórico abaixo.");
+    }
+
+    function carregarHistorico() {
+        const tabela = document.getElementById('lista-vendas');
+        tabela.innerHTML = '';
+
+        if (historicoVendas.length === 0) {
+            tabela.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#999;">Nenhum cupom emitido ainda hoje.</td></tr>`;
+            return;
+        }
+
+        historicoVendas.forEach(venda => {
+            const linha = document.createElement('tr');
+            linha.innerHTML = `
+                <td>${venda.data}</td>
+                <td><strong>${venda.combustivel}</strong></td>
+                <td>${venda.quantidade.toFixed(2)} L</td>
+                <td>${formatarDinheiro(venda.precoL)}</td>
+                <td style="color:#27ae60; font-weight:bold;">${formatarDinheiro(venda.total)}</td>
+                <td>${venda.pagamento}</td>
+                <td><button class="btn-acao" onclick="reemitirCupom(${venda.id})">Ver Cupom</button></td>
+            `;
+            tabela.appendChild(linha);
+        });
+    }
+
+    function reemitirCupom(id) {
+        const venda = historicoVendas.find(v => v.id === id);
+        if (!venda) return;
+
+        // Atualiza a prévia do cupom com os dados da venda antiga selecionada
+        document.getElementById('cupom-total-valor').innerText = formatarDinheiro(venda.total);
+        document.getElementById('cupom-conteudo').innerHTML = `
+            REEMISSÃO - VIA DO CLIENTE<br>
+            DATA/HORA REGISTRO: ${venda.data}<br>
+            ----------------------------------------<br>
+            ITEM  DESCRIÇÃO   QTD   VL.UN(R$)   TOTAL(R$)<br>
+            001  ${venda.combustivel.padEnd(10, ' ')} ${venda.quantidade.toFixed(2).padStart(5, ' ')}L x ${venda.precoL.toFixed(2)} =  ${venda.total.toFixed(2)}<br>
+            ----------------------------------------<br>
+            FORMA PAGTO: ${venda.pagamento}
+        `;
+       
+        // Rola a página suavemente para cima para o usuário ver o cupom pronto
+        window.scrollTo({ top: 200, behavior: 'smooth' });
+    }
+
+    // Inicializar carregando dados salvos anteriormente
+    carregarHistorico();
+</script>
+
+</body>
+</html>
+
+ 
