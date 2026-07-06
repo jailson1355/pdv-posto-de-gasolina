@@ -3,497 +3,323 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PDV Avançado & Automação de Pista - Posto Avanço</title>
+    <title>PDV - Posto de Gasolina</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
         body {
-            background-color: #f4f6f9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
             padding: 20px;
             color: #333;
         }
-
         .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background-color: #fff;
-            border-radius: 12px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-            overflow: hidden;
-        }
-
-        /* Banner Superior */
-        .header-posto {
-            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)),
-                        url('https://images.unsplash.com/photo-1527018601619-a508a2be00cd?auto=format&fit=crop&w=1000&q=80') center/cover;
-            height: 150px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: white;
-        }
-
-        .header-posto h1 { font-size: 2.2rem; }
-        .header-posto p { font-size: 1rem; letter-spacing: 2px; opacity: 0.9; }
-
-        /* Grid Superior: Bombas + Caixa */
-        .pdv-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
+            max-width: 650px;
+            margin: 0 auto 25px auto;
+            background: #ffffff;
             padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
-
-        @media (max-width: 900px) {
-            .pdv-grid { grid-template-columns: 1fr; }
-        }
-
-        h3 {
-            margin-bottom: 15px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid #3498db;
-            color: #2c3e50;
-            font-size: 1.2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        /* Painel de Bombas (Simulação de Automação) */
-        .painel-bombas {
-            background-color: #f8f9fa;
-            border: 1px solid #e9ecef;
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 20px;
-        }
-
-        .bicos-container {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-        }
-
-        .bico-card {
-            background: #fff;
-            border: 2px solid #ddd;
-            border-radius: 6px;
-            padding: 10px;
+        h2 {
             text-align: center;
-            transition: 0.2s;
+            margin-top: 0;
+            color: #1a73e8;
+            font-size: 24px;
+            border-bottom: 2px solid #f0f2f5;
+            padding-bottom: 15px;
         }
-
-        .bico-card.ativo {
-            border-color: #e67e22;
-            background-color: #fff9f2;
-        }
-
-        .bico-card h4 { font-size: 0.9rem; color: #7f8c8d; }
-        .bico-card .comb-nome { font-weight: bold; color: #2c3e50; font-size: 0.85rem; }
-        .bico-card .litros { font-size: 1.2rem; font-weight: bold; margin: 5px 0; color: #e67e22; }
-
-        /* Formulários e Caixa */
-        .painel-precos {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            background-color: #f8f9fa;
-            padding: 10px;
-            border-radius: 8px;
+        .form-group {
             margin-bottom: 15px;
-            border: 1px solid #e9ecef;
         }
-
-        .preco-card { text-align: center; }
-        .preco-card div { font-size: 0.8rem; color: #666; font-weight: bold; }
-        .preco-card strong { font-size: 1rem; color: #2c3e50; }
-
-        .form-group { margin-bottom: 12px; }
-        label { display: block; margin-bottom: 4px; font-weight: 600; color: #4e5d6c; font-size: 0.85rem; }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #4a5568;
+        }
         select, input {
             width: 100%;
-            padding: 8px 12px;
-            border: 2px solid #ced4da;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
             border-radius: 6px;
-            font-size: 0.95rem;
+            box-sizing: border-box;
+            font-size: 15px;
+            background-color: #f8fafc;
         }
-
-        /* Cupom Fiscal */
-        .cupom-container {
-            background-color: #fffbdf;
-            border: 2px dashed #b5b59a;
+        input:focus, select:focus {
+            outline: none;
+            border-color: #1a73e8;
+            background-color: #fff;
+        }
+        .botoes-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        button {
+            flex: 1;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            border: none;
             border-radius: 6px;
-            padding: 15px;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background 0.2s;
         }
-
-        .cupom-header { text-align: center; border-bottom: 1px dashed #333; padding-bottom: 8px; margin-bottom: 8px; }
-        .cupom-total {
-            border-top: 1px dashed #333; margin-top: 8px; padding-top: 8px;
-            font-size: 1.1rem; font-weight: bold; display: flex; justify-content: space-between;
+        .btn-finalizar {
+            background-color: #28a745;
+            color: white;
         }
-
-        /* Botões */
-        .btn {
-            width: 100%; padding: 10px; border: none; border-radius: 6px;
-            font-size: 1rem; font-weight: bold; cursor: pointer; transition: 0.2s;
+        .btn-finalizar:hover {
+            background-color: #218838;
         }
-        .btn-success { background-color: #2ecc71; color: white; margin-top: 10px; }
-        .btn-success:hover { background-color: #27ae60; }
-        .btn-orange { background-color: #e67e22; color: white; font-size: 0.85rem; padding: 5px; margin-top: 5px; }
-        .btn-orange:hover { background-color: #d35400; }
-        .btn-blue { background-color: #3498db; color: white; font-size: 0.85rem; padding: 5px; margin-top: 5px; }
-        .btn-blue:hover { background-color: #2980b9; }
-        .btn-danger { background-color: #e74c3c; color: white; }
-        .btn-danger:hover { background-color: #c0392b; }
-
-        /* Painel de Fechamento de Caixa */
-        .secao-inferior {
-            display: grid;
-            grid-template-columns: 1.3fr 1fr;
-            gap: 25px;
-            padding: 0 25px 25px 25px;
-            border-top: 2px dashed #eee;
-            padding-top: 25px;
+        .btn-fechar {
+            background-color: #ffc107;
+            color: #212529;
         }
-
-        @media (max-width: 900px) {
-            .secao-inferior { grid-template-columns: 1fr; }
+        .btn-fechar:hover {
+            background-color: #e0a800;
         }
-
-        .resumo-caixa-cards {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-bottom: 15px;
+        table {
+            width: 100%;
+            max-width: 650px;
+            margin: 0 auto 30px auto;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
         }
-
-        .card-financeiro {
-            padding: 15px; border-radius: 8px; color: white; text-align: center;
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
         }
-        .bg-dinheiro { background-color: #27ae60; }
-        .bg-cartao { background-color: #2980b9; }
-        .bg-pix { background-color: #8e44ad; }
-        .card-financeiro div { font-size: 0.85rem; font-weight: bold; opacity: 0.9; }
-        .card-financeiro strong { font-size: 1.2rem; }
-
-        /* Tabelas */
-        .table-wrapper { overflow-x: auto; border: 1px solid #e9ecef; border-radius: 6px; max-height: 200px; }
-        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.85rem; }
-        th, td { padding: 10px; border-bottom: 1px solid #e9ecef; }
-        th { background-color: #f8f9fa; position: sticky; top: 0; }
-        tr:hover { background-color: #f1f3f5; }
+        th {
+            background-color: #1a73e8;
+            color: white;
+            font-weight: 600;
+        }
+        tr {
+            border-bottom: 1px solid #e2e8f0;
+        }
+        tr:hover {
+            background-color: #f8fafc;
+        }
+        .fechamento-card {
+            max-width: 650px;
+            margin: 20px auto;
+            background: #fff;
+            border-left: 5px solid #dc3545;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .fechamento-card h3 {
+            margin-top: 0;
+            color: #dc3545;
+            border-bottom: 1px solid #fee2e2;
+            padding-bottom: 8px;
+        }
+        .item-fechamento {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 16px;
+            border-bottom: 1px dashed #f1f5f9;
+        }
+        .item-fechamento.total-geral {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1e293b;
+            border-bottom: 2px solid #e2e8f0;
+            padding-top: 12px;
+        }
+        .badge-dinheiro { color: #28a745; font-weight: bold; }
+        .badge-cartao { color: #007bff; font-weight: bold; }
+        .badge-pix { color: #6f42c1; font-weight: bold; }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <div class="header-posto">
-        <h1>POSTO AVANÇO</h1>
-        <p>AUTOMAÇÃO DE PISTA & CONTROLE DE CAIXA</p>
-    </div>
-
-    <div class="pdv-grid">
-        <div>
-            <h3><span style="display:flex; align-items:center; gap:5px;">⛽ Concentrador de Bombas (Pista)</span></h3>
-            <div class="painel-bombas">
-                <p style="font-size: 0.8rem; color: #7f8c8d; margin-bottom: 10px;">Simule um abastecimento físico na pista para faturar no caixa:</p>
-                <div class="bicos-container">
-                    <div class="bico-card" id="card-bico-1">
-                        <h4>BICO 01</h4>
-                        <span class="comb-nome">GASOLINA</span>
-                        <div class="litros" id="litros-bico-1">0.00 L</div>
-                        <button class="btn btn-orange" onclick="simularAbastecimento(1, 'gasolina')">Abastecer 💥</button>
-                        <button class="btn btn-blue" id="btn-puxar-1" onclick="puxarDadosBomba(1, 'gasolina')" disabled>Puxar p/ Caixa ⬇️</button>
-                    </div>
-                    <div class="bico-card" id="card-bico-2">
-                        <h4>BICO 02</h4>
-                        <span class="comb-nome">ÁLCOOL</span>
-                        <div class="litros" id="litros-bico-2">0.00 L</div>
-                        <button class="btn btn-orange" onclick="simularAbastecimento(2, 'alcool')">Abastecer 💥</button>
-                        <button class="btn btn-blue" id="btn-puxar-2" onclick="puxarDadosBomba(2, 'alcool')" disabled>Puxar p/ Caixa ⬇️</button>
-                    </div>
-                    <div class="bico-card" id="card-bico-3">
-                        <h4>BICO 03</h4>
-                        <span class="comb-nome">DIESEL</span>
-                        <div class="litros" id="litros-bico-3">0.00 L</div>
-                        <button class="btn btn-orange" onclick="simularAbastecimento(3, 'diesel')">Abastecer 💥</button>
-                        <button class="btn btn-blue" id="btn-puxar-3" onclick="puxarDadosBomba(3, 'diesel')" disabled>Puxar p/ Caixa ⬇️</button>
-                    </div>
-                </div>
-            </div>
-
-            <h3>Operação do Caixa</h3>
-            <div class="painel-precos">
-                <div class="preco-card"><div>GASOLINA</div><strong id="p-gas">R$ 6,21</strong></div>
-                <div class="preco-card"><div>ÁLCOOL</div><strong id="p-alc">R$ 4,64</strong></div>
-                <div class="preco-card"><div>DIESEL</div><strong id="p-die">R$ 6,12</strong></div>
-            </div>
-
-            <div class="form-group">
-                <label for="combustivel">Combustível Selecionado:</label>
-                <select id="combustivel" onchange="atualizarCalculos()">
-                    <option value="gasolina">Gasolina</option>
-                    <option value="alcool">Álcool</option>
-                    <option value="diesel">Diesel</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="quantidade">Quantidade de Litros (Manualmente ou via Bomba):</label>
-                <input type="number" id="quantidade" value="0" min="0" step="0.01" oninput="atualizarCalculos()">
-            </div>
-
-            <div class="form-group">
-                <label for="pagamento">Forma de Pagamento:</label>
-                <select id="pagamento" onchange="atualizarCalculos()">
-                    <option value="Dinheiro">Dinheiro</option>
-                    <option value="Cartão">Cartão</option>
-                    <option value="PIX">PIX</option>
-                </select>
-            </div>
-
-            <button class="btn btn-success" onclick="salvarVenda()">Fechar e Emitir Cupom</button>
+    <div class="container">
+        <h2>SISTEMA PDV - POSTO DE GASOLINA</h2>
+       
+        <div class="form-group">
+            <label for="combustivel">Combustível:</label>
+            <select id="combustivel">
+                <option value="gasolina">Gasolina</option>
+                <option value="alcool">Álcool</option>
+                <option value="diesel">Diesel</option>
+            </select>
         </div>
 
-        <div>
-            <h3>Visualização do Cupom</h3>
-            <div class="cupom-container" id="cupom-fiscal">
-                <div class="cupom-header">
-                    <strong>POSTO AVANÇO LTDA</strong><br>
-                    CNPJ: 12.345.678/0001-99<br>
-                    AV. PRINCIPAL, 1000 - RIO DE JANEIRO / RJ
-                </div>
-                <div class="cupom-linhas" id="cupom-conteudo">
-                    Caixa livre. Aguardando abastecimento...
-                </div>
-                <div class="cupom-total">
-                    <span>TOTAL:</span>
-                    <span id="cupom-total-valor">R$ 0,00</span>
-                </div>
-            </div>
+        <div class="form-group">
+            <label for="quantidade">Quantidade (Litros):</label>
+            <input type="text" id="quantidade" placeholder="Ex: 20,50" oninput="calcularTotal()">
+        </div>
+
+        <div class="form-group">
+            <label for="preco_unitario">Preço por Litro (R$):</label>
+            <input type="text" id="preco_unitario" placeholder="Ex: 6,21" oninput="calcularTotal()">
+        </div>
+
+        <div class="form-group">
+            <label for="total">Valor Total (R$):</label>
+            <input type="text" id="total" placeholder="Total calculado automaticamente" readonly style="font-weight: bold; color: #1a73e8; background-color: #e8f0fe;">
+        </div>
+
+        <div class="form-group">
+            <label for="pagamento">Forma de Pagamento:</label>
+            <select id="pagamento">
+                <option value="Dinheiro">Dinheiro</option>
+                <option value="Cartao">Cartão</option>
+                <option value="PIX">PIX</option>
+            </select>
+        </div>
+
+        <div class="botoes-container">
+            <button class="btn-finalizar" onclick="finalizarVenda()">FINALIZAR VENDA</button>
+            <button class="btn-fechar" onclick="fecharCaixa()">FECHAR CAIXA</button>
         </div>
     </div>
 
-    <div class="secao-inferior">
-        <div>
-            <h3>Fila de Cupons Emitidos</h3>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Hora</th>
-                            <th>Produto</th>
-                            <th>Litros</th>
-                            <th>Total</th>
-                            <th>Pagamento</th>
-                        </tr>
-                    </thead>
-                    <tbody id="lista-vendas">
-                        </tbody>
-                </table>
-            </div>
-        </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Hora</th>
+                <th>Combustível</th>
+                <th>Quantidade</th>
+                <th>Total</th>
+                <th>Pagamento</th>
+            </tr>
+        </thead>
+        <tbody id="tabela-vendas">
+        </tbody>
+    </table>
 
-        <div>
-            <h3>📊 Resumo do Caixa (Turno Atual)</h3>
-            <div class="resumo-caixa-cards">
-                <div class="card-financeiro bg-dinheiro">
-                    <div>DINHEIRO</div>
-                    <strong id="resumo-dinheiro">R$ 0,00</strong>
-                </div>
-                <div class="card-financeiro bg-cartao">
-                    <div>CARTÃO</div>
-                    <strong id="resumo-cartao">R$ 0,00</strong>
-                </div>
-                <div class="card-financeiro bg-pix">
-                    <div>PIX</div>
-                    <strong id="resumo-pix">R$ 0,00</strong>
-                </div>
-            </div>
+    <div class="fechamento-card" id="painel-fechamento" style="display: none;">
+        <h3>📊 RESUMO DO FECHAMENTO DE CAIXA</h3>
+        <div class="item-fechamento">
+            <span>Total em Dinheiro:</span>
+            <span id="fecha-dinheiro" class="badge-dinheiro">R$ 0,00</span>
+        </div>
+        <div class="item-fechamento">
+            <span>Total em Cartão:</span>
+            <span id="fecha-cartao" class="badge-cartao">R$ 0,00</span>
+        </div>
+        <div class="item-fechamento">
+            <span>Total em PIX:</span>
+            <span id="fecha-pix" class="badge-pix">R$ 0,00</span>
+        </div>
+        <div class="item-fechamento total-geral">
+            <span>Faturamento Bruto:</span>
+            <span id="fecha-total">R$ 0,00</span>
+        </div>
+    </div>
+
+    <script>
+        let vendasRealizadas = [];
+
+        function calcularTotal() {
+            let qtdTexto = document.getElementById('quantidade').value.replace(',', '.');
+            let precoTexto = document.getElementById('preco_unitario').value.replace(',', '.');
            
-            <p style="font-size:0.85rem; margin-bottom:10px; font-weight:bold; color:#34495e;">
-                Volume Total Vendido: <span id="resumo-vol-total" style="color:#e67e22;">0.00 L</span>
-            </p>
-
-            <button class="btn btn-danger" onclick="fecharCaixaDoDia()">🔒 Encerrar Turno / Fechar Caixa</button>
-        </div>
-    </div>
-</div>
-
-<script>
-    const precos = { gasolina: 6.21, alcool: 4.64, diesel: 6.12 };
-   
-    // Memória temporária das bombas físicas
-    let dadosBombas = { 1: 0, 2: 0, 3: 0 };
-
-    // Banco de dados local (Vendas)
-    let historicoVendas = JSON.parse(localStorage.getItem('vendas_posto_avancado')) || [];
-
-    function formatarDinheiro(valor) {
-        return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-    }
-
-    // 1. FUNÇÕES DO SIMULADOR DE BOMBAS (PISCINA)
-    function simularAbastecimento(bico, combustivel) {
-        // Gera um abastecimento aleatório entre 5 e 50 litros
-        const litrosGerdados = (Math.random() * (50 - 5) + 5);
-        dadosBombas[bico] = litrosGerdados;
-       
-        document.getElementById(`litros-bico-${bico}`).innerText = `${litrosGerdados.toFixed(2)} L`;
-        document.getElementById(`card-bico-${bico}`).classList.add('ativo');
-        document.getElementById(`btn-puxar-${bico}`).disabled = false;
-    }
-
-    function puxarDadosBomba(bico, combustivel) {
-        const litros = dadosBombas[bico];
-        if(litros <= 0) return;
-
-        // Joga os valores automaticamente para o formulário de caixa
-        document.getElementById('combustivel').value = combustivel;
-        document.getElementById('quantidade').value = litros.toFixed(2);
-       
-        // Limpa o bico após puxar
-        dadosBombas[bico] = 0;
-        document.getElementById(`litros-bico-${bico}`).innerText = `0.00 L`;
-        document.getElementById(`card-bico-${bico}`).classList.remove('ativo');
-        document.getElementById(`btn-puxar-${bico}`).disabled = true;
-
-        atualizarCalculos();
-    }
-
-    // 2. FUNÇÕES DO CAIXA E EMISSÃO
-    function atualizarCalculos() {
-        const combustivel = document.getElementById('combustivel').value;
-        const quantidade = parseFloat(document.getElementById('quantidade').value) || 0;
-        const formaPagamento = document.getElementById('pagamento').value;
-       
-        const precoL = precos[combustivel];
-        const total = quantidade * precoL;
-
-        document.getElementById('cupom-total-valor').innerText = formatarDinheiro(total);
-
-        if (quantidade > 0) {
-            document.getElementById('cupom-conteudo').innerHTML = `
-                DATA: ${new Date().toLocaleDateString('pt-BR')} HORA: ${new Date().toLocaleTimeString('pt-BR')}<br>
-                ----------------------------------------<br>
-                ITEM  DESCRIÇÃO   QTD   VL.UN(R$)   TOTAL(R$)<br>
-                001  ${combustivel.toUpperCase().padEnd(10, ' ')} ${quantidade.toFixed(2).padStart(5, ' ')}L x ${precoL.toFixed(2)} =  ${total.toFixed(2)}<br>
-                ----------------------------------------<br>
-                FORMA PAGTO: ${formaPagamento}<br>
-                STATUS: Venda Processada com Sucesso
-            `;
-        } else {
-            document.getElementById('cupom-conteudo').innerText = "Caixa livre. Aguardando abastecimento...";
-        }
-    }
-
-    function salvarVenda() {
-        const combustivel = document.getElementById('combustivel').value;
-        const quantidade = parseFloat(document.getElementById('quantidade').value) || 0;
-        const formaPagamento = document.getElementById('pagamento').value;
-
-        if (quantidade <= 0) {
-            alert("Nenhum volume de combustível foi registrado para fechar a venda!");
-            return;
-        }
-
-        const novaVenda = {
-            id: Date.now(),
-            hora: new Date().toLocaleTimeString('pt-BR'),
-            combustivel: combustivel.toUpperCase(),
-            quantidade: quantidade,
-            total: quantidade * precos[combustivel],
-            pagamento: formaPagamento
-        };
-
-        historicoVendas.unshift(novaVenda);
-        localStorage.setItem('vendas_posto_avancado', JSON.stringify(historicoVendas));
-
-        // Reset do formulário
-        document.getElementById('quantidade').value = 0;
-        atualizarCalculos();
-        carregarPainéis();
-    }
-
-    // 3. ATUALIZAÇÃO DOS RELATÓRIOS E FINANCEIRO (FECHAMENTO)
-    function carregarPainéis() {
-        const tabela = document.getElementById('lista-vendas');
-        tabela.innerHTML = '';
-
-        let totalDinheiro = 0;
-        let totalCartao = 0;
-        let totalPix = 0;
-        let totalLitros = 0;
-
-        if (historicoVendas.length === 0) {
-            tabela.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#999;">Sem vendas registradas neste turno.</td></tr>`;
-        }
-
-        historicoVendas.forEach(venda => {
-            // Soma os totais de acordo com a forma de pagamento
-            if (venda.pagamento === 'Dinheiro') totalDinheiro += venda.total;
-            if (venda.pagamento === 'Cartão') totalCartao += venda.total;
-            if (venda.pagamento === 'PIX') totalPix += venda.total;
+            const qtd = parseFloat(qtdTexto) || 0;
+            const preco = parseFloat(precoTexto) || 0;
            
-            totalLitros += venda.quantidade;
+            const resultado = qtd * preco;
+           
+            if (resultado > 0) {
+                document.getElementById('total').value = resultado.toFixed(2).replace('.', ',');
+            } else {
+                document.getElementById('total').value = '';
+            }
+        }
 
-            // Alimenta a tabela visual
+        function finalizarVenda() {
+            let qtdTexto = document.getElementById('quantidade').value.replace(',', '.');
+            let precoTexto = document.getElementById('preco_unitario').value.replace(',', '.');
+            let totalTexto = document.getElementById('total').value.replace(',', '.');
+
+            const venda = {
+                hora: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+                combustivel: document.getElementById('combustivel').value,
+                quantidade: parseFloat(qtdTexto) || 0,
+                preco_unitario: parseFloat(precoTexto) || 0,
+                total: parseFloat(totalTexto) || 0,
+                pagamento: document.getElementById('pagamento').value
+            };
+
+            if (venda.quantidade <= 0 || venda.total <= 0) {
+                alert("Por favor, preencha a quantidade e o preço por litro válidos!");
+                return;
+            }
+
+            vendasRealizadas.push(venda);
+
+            const tabela = document.getElementById('tabela-vendas');
             const linha = document.createElement('tr');
             linha.innerHTML = `
                 <td>${venda.hora}</td>
-                <td><strong>${venda.combustivel}</strong></td>
-                <td>${venda.quantidade.toFixed(2)} L</td>
-                <td>${formatarDinheiro(venda.total)}</td>
+                <td><span style="color: #1a73e8; font-weight:bold;">${venda.combustivel.toUpperCase()}</span></td>
+                <td>${venda.quantidade.toFixed(2).replace('.', ',')} L</td>
+                <td><strong>${formatarDinheiro(venda.total)}</strong></td>
                 <td>${venda.pagamento}</td>
             `;
             tabela.appendChild(linha);
-        });
 
-        // Atualiza a tela com os acumulados do caixa do dia
-        document.getElementById('resumo-dinheiro').innerText = formatarDinheiro(totalDinheiro);
-        document.getElementById('resumo-cartao').innerText = formatarDinheiro(totalCartao);
-        document.getElementById('resumo-pix').innerText = formatarDinheiro(totalPix);
-        document.getElementById('resumo-vol-total').innerText = `${totalLitros.toFixed(2)} L`;
-    }
+            const dadosParaOBanco = {
+                combustivel: venda.combustivel,
+                quantidade_litros: venda.quantidade,
+                preco_unitario: venda.preco_unitario,
+                valor_total: venda.total,
+                forma_pagamento: venda.pagamento
+            };
 
-    function fecharCaixaDoDia() {
-        if (historicoVendas.length === 0) {
-            alert("O caixa já está zerado e sem movimentações!");
-            return;
+            fetch('http://localhost:3000/venda', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(dadosParaOBanco)
+            })
+            .then(resposta => {
+                if (!resposta.ok) throw new Error('Erro');
+                return resposta.json();
+            })
+            .catch(erro => {
+                console.error('Erro ao salvar no banco:', erro);
+            });
+
+            document.getElementById('quantidade').value = '';
+            document.getElementById('preco_unitario').value = '';
+            document.getElementById('total').value = '';
         }
 
-        let somaTotal = historicoVendas.reduce((acc, v) => acc + v.total, 0);
-        let volumeTotal = historicoVendas.reduce((acc, v) => acc + v.quantidade, 0);
+        function fecharCaixa() {
+            if (vendasRealizadas.length === 0) {
+                alert("Realize ao menos uma venda para gerar o fechamento!");
+                return;
+            }
 
-        let confirmacao = confirm(
-            `--- RELATÓRIO DE FECHAMENTO DE TURNO ---\n\n` +
-            `Volume Total Vendido: ${volumeTotal.toFixed(2)} Litros\n` +
-            `Faturamento Total Bruto: ${formatarDinheiro(somaTotal)}\n\n` +
-            `Deseja realmente FECHAR O CAIXA e zerar os valores para o próximo turno?`
-        );
+            let totalGeral = 0, dinheiro = 0, cartao = 0, pix = 0;
 
-        if (confirmacao) {
-            // Limpa o banco de dados local
-            historicoVendas = [];
-            localStorage.removeItem('vendas_posto_avancado');
-            carregarPainéis();
-            alert("Caixa Fechado com Sucesso! Relatório enviado para a gerência (Simulado).");
+            vendasRealizadas.forEach(v => {
+                totalGeral += v.total;
+                if (v.pagamento === "Dinheiro") dinheiro += v.total;
+                if (v.pagamento === "Cartao") cartao += v.total;
+                if (v.pagamento === "PIX") pix += v.total;
+            });
+
+            document.getElementById('fecha-total').innerText = formatarDinheiro(totalGeral);
+            document.getElementById('fecha-dinheiro').innerText = formatarDinheiro(dinheiro);
+            document.getElementById('fecha-cartao').innerText = formatarDinheiro(cartao);
+            document.getElementById('fecha-pix').innerText = formatarDinheiro(pix);
+
+            document.getElementById('painel-fechamento').style.display = 'block';
         }
-    }
 
-    // Inicialização
-    carregarPainéis();
-</script>
-
+        function formatarDinheiro(valor) {
+            return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+    </script>
 </body>
 </html>
-
- 
